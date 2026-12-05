@@ -160,3 +160,43 @@ test('automatic provider on an available WebGPU adapter', async ({ page, browser
   await expect(page.getByRole('link', { name: 'Скачать PNG' })).toBeVisible({ timeout: 60_000 })
   await expect(page.getByText(/Найдено областей: .+ WebGPU/)).toBeVisible()
 })
+
+test('recovers in WASM when WebGPU adapter initialization fails in the worker', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-chromium', 'Exercises WebGPU initialization on desktop Chromium')
+  let patched = false
+  let rejected = false
+  page.on('console', message => {
+    if (message.text() === 'test WebGPU initialization error') rejected = true
+  })
+  await page.route(/\/assets\/cleaner\.worker-[^/]+\.js$/, async route => {
+    const response = await route.fetch()
+    const original = await response.text()
+    patched = true
+    await route.fulfill({
+      response,
+      body: `
+        let selected = false;
+        Object.defineProperty(navigator, 'gpu', {
+          value: { requestAdapter: async () => {
+            if (!selected) {
+              selected = true;
+              return {};
+            }
+            console.info('test WebGPU initialization error');
+            throw new Error('test WebGPU initialization error');
+          } }
+        });
+        ${original}
+      `,
+    })
+  })
+  await page.goto('/watermark/')
+  await page.getByLabel('Изображения для обработки', { exact: true }).setInputFiles({
+    name: 'logo.png', mimeType: 'image/png', buffer: await readFile(paths('logo-50', 'marked')),
+  })
+  await page.getByRole('button', { name: 'Найти и удалить' }).click()
+  await expect(page.getByRole('link', { name: 'Скачать PNG' })).toBeVisible({ timeout: 120_000 })
+  await expect(page.getByText(/Найдено областей: .+ WASM/)).toBeVisible()
+  expect(patched).toBe(true)
+  expect(rejected).toBe(true)
+})
