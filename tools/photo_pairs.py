@@ -1,8 +1,10 @@
 """Generate synthetic watermark layers on disjoint, licensed photograph splits."""
 
 import io
+import json
 import random
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 import numpy as np
@@ -38,6 +40,33 @@ def load_photos(root: Path, sources):
                 photo = Image.open(io.BytesIO(response.read())).convert("RGB")
             photo.thumbnail((800, 800), Image.Resampling.LANCZOS)
             photo.save(path)
+        with Image.open(path) as photo:
+            photos.append(photo.convert("RGB"))
+    return photos
+
+
+def holdout_entries(split: str):
+    manifest = json.loads(Path(__file__).with_name("photo-holdout.json").read_text(encoding="utf-8"))
+    return manifest[split]
+
+
+def load_holdout(root: Path, split: str):
+    root = root / "cc0-holdout" / split
+    root.mkdir(parents=True, exist_ok=True)
+    photos = []
+    for row in holdout_entries(split):
+        path = root / f"{row['id']}.png"
+        if not path.exists():
+            headers = {"User-Agent": "Chisto/1.0 (licensed photography benchmark)"}
+            for url in (row["url"], row["thumbnail"]):
+                try:
+                    with urlopen(Request(url, headers=headers), timeout=12) as response:
+                        with Image.open(io.BytesIO(response.read())) as photo:
+                            ImageOps.exif_transpose(photo).convert("RGB").save(path)
+                    break
+                except (HTTPError, URLError) as error:
+                    if url == row["thumbnail"]:
+                        raise RuntimeError(f"Unable to fetch {row['source']}") from error
         with Image.open(path) as photo:
             photos.append(photo.convert("RGB"))
     return photos

@@ -1,0 +1,568 @@
+{
+  "train": [
+    {
+      "id": "animals-0",
+      "source": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_in_Montreal,_Canada.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Anas_platyrhynchos_in_Montreal%2C_Canada.jpg/960px-Anas_platyrhynchos_in_Montreal%2C_Canada.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/2.jpg"
+    },
+    {
+      "id": "animals-1",
+      "source": "https://commons.wikimedia.org/wiki/File:Dresden,_Schloss,_Ruhender_Hirsch_(Dezember_2023).jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Dresden%2C_Schloss%2C_Ruhender_Hirsch_%28Dezember_2023%29.jpg/960px-Dresden%2C_Schloss%2C_Ruhender_Hirsch_%28Dezember_2023%29.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/13.jpg"
+    },
+    {
+      "id": "animals-2",
+      "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Carpathian_Lynx.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Portrait_of_a_Carpathian_Lynx.jpg/960px-Portrait_of_a_Carpathian_Lynx.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/26.jpg"
+    },
+    {
+      "id": "animals-3",
+      "source": "https://commons.wikimedia.org/wiki/File:The_white-nosed_coati_(Nasua_narica).jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/The_white-nosed_coati_%28Nasua_narica%29.jpg/960px-The_white-nosed_coati_%28Nasua_narica%29.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/38.jpg"
+    },
+    {
+      "id": "architecture-0",
+      "source": "https://commons.wikimedia.org/wiki/File:Annunciation_relief_Ch%C3%A2teau_de_Pierrefonds_exterior_Oise.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Annunciation_relief_Ch%C3%A2teau_de_Pierrefonds_exterior_Oise.jpg/960px-Annunciation_relief_Ch%C3%A2teau_de_Pierrefonds_exterior_Oise.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/41.jpg"
+    },
+    {
+      "id": "architecture-1",
+      "source": "https://commons.wikimedia.org/wiki/File:Chateau_Frontenac_from_a_street_in_Old_Quebec.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Chateau_Frontenac_from_a_street_in_Old_Quebec.jpg/960px-Chateau_Frontenac_from_a_street_in_Old_Quebec.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/59.jpg"
+    },
+    {
+      "id": "architecture-2",
+      "source": "https://commons.wikimedia.org/wiki/File:House_facade_in_%C3%8Ele_d%27Orl%C3%A9ans,_Quebec_city,_Quebec,_Canada202204-23.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/House_facade_in_%C3%8Ele_d%27Orl%C3%A9ans%2C_Quebec_city%2C_Quebec%2C_Canada202204-23.jpg/960px-House_facade_in_%C3%8Ele_d%27Orl%C3%A9ans%2C_Quebec_city%2C_Quebec%2C_Canada202204-23.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/72.jpg"
+    },
+    {
+      "id": "architecture-3",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_northern_Bernkastel_from_the_bridge,_Bernkastel-Kues,_2025.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/View_of_northern_Bernkastel_from_the_bridge%2C_Bernkastel-Kues%2C_2025.jpg/960px-View_of_northern_Bernkastel_from_the_bridge%2C_Bernkastel-Kues%2C_2025.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/89.jpg"
+    },
+    {
+      "id": "city-0",
+      "source": "https://commons.wikimedia.org/wiki/File:Buildings_in_Recife_002.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Buildings_in_Recife_002.jpg/960px-Buildings_in_Recife_002.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/92.jpg"
+    },
+    {
+      "id": "city-1",
+      "source": "https://commons.wikimedia.org/wiki/File:Kondiaronk_Belvedere,_Montreal_city,_Canada.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Kondiaronk_Belvedere%2C_Montreal_city%2C_Canada.jpg/960px-Kondiaronk_Belvedere%2C_Montreal_city%2C_Canada.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/98.jpg"
+    },
+    {
+      "id": "city-2",
+      "source": "https://commons.wikimedia.org/wiki/File:Shanghai_skyline_waterfront_pudong_5166168_69_70.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Shanghai_skyline_waterfront_pudong_5166168_69_70.jpg/960px-Shanghai_skyline_waterfront_pudong_5166168_69_70.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/106.jpg"
+    },
+    {
+      "id": "city-3",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_Droixhe_with_Tour_Atlas_from_Quai_de_Wallonie,_Li%C3%A8ge,_2026.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/View_of_Droixhe_with_Tour_Atlas_from_Quai_de_Wallonie%2C_Li%C3%A8ge%2C_2026.jpg/960px-View_of_Droixhe_with_Tour_Atlas_from_Quai_de_Wallonie%2C_Li%C3%A8ge%2C_2026.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/113.jpg"
+    },
+    {
+      "id": "food-0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alcea_rosea,_Marsilly,_Charente-Maritime,_august_2015.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Alcea_rosea%2C_Marsilly%2C_Charente-Maritime%2C_august_2015.jpg/960px-Alcea_rosea%2C_Marsilly%2C_Charente-Maritime%2C_august_2015.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/117.jpg"
+    },
+    {
+      "id": "food-1",
+      "source": "https://commons.wikimedia.org/wiki/File:Fruits_d%27un_buffet_d%27une_f%C3%AAte_au_B%C3%A9nin_02.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Fruits_d%27un_buffet_d%27une_f%C3%AAte_au_B%C3%A9nin_02.jpg/960px-Fruits_d%27un_buffet_d%27une_f%C3%AAte_au_B%C3%A9nin_02.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/128.jpg"
+    },
+    {
+      "id": "food-2",
+      "source": "https://commons.wikimedia.org/wiki/File:Peppers_2.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Green_bell_peppers_at_a_market_in_Maracaibo.jpg/960px-Green_bell_peppers_at_a_market_in_Maracaibo.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/141.jpg"
+    },
+    {
+      "id": "food-3",
+      "source": "https://commons.wikimedia.org/wiki/File:White-Peaches-Bunch.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/White-Peaches-Bunch.jpg/960px-White-Peaches-Bunch.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/153.jpg"
+    },
+    {
+      "id": "landscape-0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alcazaba_Antequera.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Alcazaba_Antequera.jpg/960px-Alcazaba_Antequera.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/155.jpg"
+    },
+    {
+      "id": "landscape-1",
+      "source": "https://commons.wikimedia.org/wiki/File:Hotel_Camp_Orkhon_Waterfall_02.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Hotel_Camp_Orkhon_Waterfall_02.jpg/960px-Hotel_Camp_Orkhon_Waterfall_02.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/173.jpg"
+    },
+    {
+      "id": "landscape-2",
+      "source": "https://commons.wikimedia.org/wiki/File:Recife_Favela_Detran_street.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Recife_Favela_Detran_street.jpg/960px-Recife_Favela_Detran_street.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/192.jpg"
+    },
+    {
+      "id": "landscape-3",
+      "source": "https://commons.wikimedia.org/wiki/File:Wetterspitzen_(Stubaier_Alpen).jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Wetterspitzen_%28Stubaier_Alpen%29.jpg/960px-Wetterspitzen_%28Stubaier_Alpen%29.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/210.jpg"
+    },
+    {
+      "id": "nature-0",
+      "source": "https://commons.wikimedia.org/wiki/File:Admiral_(Juli_2024).jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Admiral_%28Juli_2024%29.jpg/960px-Admiral_%28Juli_2024%29.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/213.jpg"
+    },
+    {
+      "id": "nature-1",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_Jezebel_Delias_eucharis_by_kadavoor_3.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Common_Jezebel_Delias_eucharis_by_kadavoor_3.jpg/960px-Common_Jezebel_Delias_eucharis_by_kadavoor_3.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/228.jpg"
+    },
+    {
+      "id": "nature-2",
+      "source": "https://commons.wikimedia.org/wiki/File:Kleiner_Feuerfalter_(September_2025).jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Kleiner_Feuerfalter_%28September_2025%29.jpg/960px-Kleiner_Feuerfalter_%28September_2025%29.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/244.jpg"
+    },
+    {
+      "id": "nature-3",
+      "source": "https://commons.wikimedia.org/wiki/File:Wood_sorrel_and_haircap_moss_after_rain.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Wood_sorrel_and_haircap_moss_after_rain.jpg/960px-Wood_sorrel_and_haircap_moss_after_rain.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/261.jpg"
+    },
+    {
+      "id": "tech-0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_agriculture_in_Sacramento_County.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Aerial_view_of_agriculture_in_Sacramento_County.jpg/960px-Aerial_view_of_agriculture_in_Sacramento_County.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/264.jpg"
+    },
+    {
+      "id": "tech-1",
+      "source": "https://commons.wikimedia.org/wiki/File:Apple_Museum_(Prague)_Apple_IIGS_Woz_(1986).jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Apple_Museum_%28Prague%29_Apple_IIGS_Woz_%281986%29.jpg/960px-Apple_Museum_%28Prague%29_Apple_IIGS_Woz_%281986%29.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/266.jpg"
+    },
+    {
+      "id": "tech-2",
+      "source": "https://commons.wikimedia.org/wiki/File:Applique_Louvre.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Applique_Louvre.jpg/960px-Applique_Louvre.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/268.jpg"
+    },
+    {
+      "id": "tech-3",
+      "source": "https://commons.wikimedia.org/wiki/File:Lanterne_contre_poids_Champs_sur_Marne.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Lanterne_contre_poids_Champs_sur_Marne.jpg/960px-Lanterne_contre_poids_Champs_sur_Marne.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/272.jpg"
+    },
+    {
+      "id": "texture-0",
+      "source": "https://commons.wikimedia.org/wiki/File:Canterbury_Cathedral_Tower_Ceiling.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Canterbury_Cathedral_Tower_Ceiling.jpg/960px-Canterbury_Cathedral_Tower_Ceiling.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/275.jpg"
+    },
+    {
+      "id": "texture-1",
+      "source": "https://commons.wikimedia.org/wiki/File:Lavoir_de_Druyes-les-Belles-Fontaines_(juin_2019)_charpente.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Lavoir_de_Druyes-les-Belles-Fontaines_%28juin_2019%29_charpente.jpg/960px-Lavoir_de_Druyes-les-Belles-Fontaines_%28juin_2019%29_charpente.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/277.jpg"
+    },
+    {
+      "id": "texture-2",
+      "source": "https://commons.wikimedia.org/wiki/File:Rocks_and_sea_Karystos_Euboea_Greece.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Rocks_and_sea_Karystos_Euboea_Greece.jpg/960px-Rocks_and_sea_Karystos_Euboea_Greece.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/281.jpg"
+    },
+    {
+      "id": "texture-3",
+      "source": "https://commons.wikimedia.org/wiki/File:Sun_in_H-alpha_%E2%80%93_Solar_Activity_from_Prishtina_Observatory.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Sun_in_H-alpha_%E2%80%93_Solar_Activity_from_Prishtina_Observatory.jpg/960px-Sun_in_H-alpha_%E2%80%93_Solar_Activity_from_Prishtina_Observatory.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/284.jpg"
+    }
+  ],
+  "validation": [
+    {
+      "id": "animals-0",
+      "source": "https://commons.wikimedia.org/wiki/File:African_bush_elephant_(Loxodonta_africana),_Masai_Mara.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/African_bush_elephant_%28Loxodonta_africana%29%2C_Masai_Mara.jpg/960px-African_bush_elephant_%28Loxodonta_africana%29%2C_Masai_Mara.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/1.jpg"
+    },
+    {
+      "id": "animals-2",
+      "source": "https://commons.wikimedia.org/wiki/File:French_bulldog_in_life_jacket.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/French_bulldog_in_life_jacket.jpg/960px-French_bulldog_in_life_jacket.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/16.jpg"
+    },
+    {
+      "id": "animals-4",
+      "source": "https://commons.wikimedia.org/wiki/File:Rehbock_(April_2025)_2.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Rehbock_%28April_2025%29_2.jpg/960px-Rehbock_%28April_2025%29_2.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/31.jpg"
+    },
+    {
+      "id": "architecture-0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ancienne_mairie_de_Soug%C3%A8res-en-Puisaye_(avril_2019).jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Ancienne_mairie_de_Soug%C3%A8res-en-Puisaye_%28avril_2019%29.jpg/960px-Ancienne_mairie_de_Soug%C3%A8res-en-Puisaye_%28avril_2019%29.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/40.jpg"
+    },
+    {
+      "id": "architecture-2",
+      "source": "https://commons.wikimedia.org/wiki/File:Detail_facade,_Aachen,_Germany-2.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Detail_facade%2C_Aachen%2C_Germany-2.jpg/960px-Detail_facade%2C_Aachen%2C_Germany-2.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/60.jpg"
+    },
+    {
+      "id": "architecture-4",
+      "source": "https://commons.wikimedia.org/wiki/File:Photographs_of_%C3%89glise_Saint-Ignace-de-Loyola_003.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Photographs_of_%C3%89glise_Saint-Ignace-de-Loyola_003.jpg/960px-Photographs_of_%C3%89glise_Saint-Ignace-de-Loyola_003.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/79.jpg"
+    },
+    {
+      "id": "city-0",
+      "source": "https://commons.wikimedia.org/wiki/File:25e_rue,_Quebec_City_(008).jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Car_buried_in_snow_at_night_on_25e_Rue%2C_Quebec_City.jpg/960px-Car_buried_in_snow_at_night_on_25e_Rue%2C_Quebec_City.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/91.jpg"
+    },
+    {
+      "id": "city-2",
+      "source": "https://commons.wikimedia.org/wiki/File:Morning_view_of_the_downtown_skyline_from_near_Morgan_Point_along_Lakefront_Trail,_Chicago,_2025.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Morning_view_of_the_downtown_skyline_from_near_Morgan_Point_along_Lakefront_Trail%2C_Chicago%2C_2025.jpg/960px-Morning_view_of_the_downtown_skyline_from_near_Morgan_Point_along_Lakefront_Trail%2C_Chicago%2C_2025.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/100.jpg"
+    },
+    {
+      "id": "city-4",
+      "source": "https://commons.wikimedia.org/wiki/File:Strasse_des_17._Juni_2015_3.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Strasse_des_17._Juni_2015_3.jpg/960px-Strasse_des_17._Juni_2015_3.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/109.jpg"
+    },
+    {
+      "id": "food-0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ailanthus_altissima_august_2012_Sierra_Nevada_Andalusia_Spain.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Ailanthus_altissima_august_2012_Sierra_Nevada_Andalusia_Spain.jpg/960px-Ailanthus_altissima_august_2012_Sierra_Nevada_Andalusia_Spain.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/116.jpg"
+    },
+    {
+      "id": "food-2",
+      "source": "https://commons.wikimedia.org/wiki/File:Ilex_aquifolium_L._JdP.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Ilex_aquifolium_L._JdP.jpg/960px-Ilex_aquifolium_L._JdP.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/131.jpg"
+    },
+    {
+      "id": "food-4",
+      "source": "https://commons.wikimedia.org/wiki/File:Rose_hips_in_autumn.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Rose_hips_in_autumn.jpg/960px-Rose_hips_in_autumn.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/146.jpg"
+    },
+    {
+      "id": "landscape-0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aiguille_du_Fruit_and_C%C3%B4te_Brune_chairlift.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Aiguille_du_Fruit_and_C%C3%B4te_Brune_chairlift.jpg/960px-Aiguille_du_Fruit_and_C%C3%B4te_Brune_chairlift.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/154.jpg"
+    },
+    {
+      "id": "landscape-2",
+      "source": "https://commons.wikimedia.org/wiki/File:Karst_rocks_El_Torcal_Andalusia_Spain.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Karst_rocks_El_Torcal_Andalusia_Spain.jpg/960px-Karst_rocks_El_Torcal_Andalusia_Spain.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/176.jpg"
+    },
+    {
+      "id": "landscape-4",
+      "source": "https://commons.wikimedia.org/wiki/File:Rocks_El_Torcal_de_Antequera_karst_9_Andalusia_Spain.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Rocks_El_Torcal_de_Antequera_karst_9_Andalusia_Spain.jpg/960px-Rocks_El_Torcal_de_Antequera_karst_9_Andalusia_Spain.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/199.jpg"
+    },
+    {
+      "id": "nature-0",
+      "source": "https://commons.wikimedia.org/wiki/File:Acer_monspessulanum_Torcal.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Acer_monspessulanum_Torcal.jpg/960px-Acer_monspessulanum_Torcal.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/212.jpg"
+    },
+    {
+      "id": "nature-2",
+      "source": "https://commons.wikimedia.org/wiki/File:Diceros_bicornis_MNHN.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Diceros_bicornis_MNHN.jpg/960px-Diceros_bicornis_MNHN.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/252.jpg"
+    },
+    {
+      "id": "nature-4",
+      "source": "https://commons.wikimedia.org/wiki/File:Mountain_laurel_flowers,_Capen_Hill_2026-06-21.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Mountain_laurel_flowers%2C_Capen_Hill_2026-06-21.jpg/960px-Mountain_laurel_flowers%2C_Capen_Hill_2026-06-21.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/251.jpg"
+    },
+    {
+      "id": "tech-0",
+      "source": "https://commons.wikimedia.org/wiki/File:AC_powered_NE-2_type_neon_lamp_close-up.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/AC_powered_NE-2_type_neon_lamp_close-up.jpg/960px-AC_powered_NE-2_type_neon_lamp_close-up.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/263.jpg"
+    },
+    {
+      "id": "tech-2",
+      "source": "https://commons.wikimedia.org/wiki/File:Apple_Museum_(Prague)_Centris_650_(1993).jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Apple_Museum_%28Prague%29_Centris_650_%281993%29.jpg/960px-Apple_Museum_%28Prague%29_Centris_650_%281993%29.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/267.jpg"
+    },
+    {
+      "id": "tech-4",
+      "source": "https://commons.wikimedia.org/wiki/File:Grille_lanterne_Champs-sur-Marne.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Grille_lanterne_Champs-sur-Marne.jpg/960px-Grille_lanterne_Champs-sur-Marne.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/271.jpg"
+    },
+    {
+      "id": "texture-0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bike_tunnel_in_Latin_America_Park.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Bike_tunnel_in_Latin_America_Park.jpg/960px-Bike_tunnel_in_Latin_America_Park.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/274.jpg"
+    },
+    {
+      "id": "texture-2",
+      "source": "https://commons.wikimedia.org/wiki/File:Orange_ceiling_lights.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Orange_ceiling_lights.jpg/960px-Orange_ceiling_lights.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/278.jpg"
+    },
+    {
+      "id": "texture-4",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Paul_the_Apostle_(Mosaic_Portrait_Fragment)_on_Vatican_Museum.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Saint_Paul_the_Apostle_%28Mosaic_Portrait_Fragment%29_on_Vatican_Museum.jpg/960px-Saint_Paul_the_Apostle_%28Mosaic_Portrait_Fragment%29_on_Vatican_Museum.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/282.jpg"
+    }
+  ],
+  "test": [
+    {
+      "id": "animals-1",
+      "source": "https://commons.wikimedia.org/wiki/File:Cheetah_(Acinonyx_jubatus),_Maasai_Mara.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Cheetah_%28Acinonyx_jubatus%29%2C_Maasai_Mara.jpg/960px-Cheetah_%28Acinonyx_jubatus%29%2C_Maasai_Mara.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/8.jpg"
+    },
+    {
+      "id": "animals-3",
+      "source": "https://commons.wikimedia.org/wiki/File:Hydrochoeris_hydrochaeris_in_Brazil_in_Petr%C3%B3polis,_Rio_de_Janeiro,_Brazil_09.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Hydrochoerus_hydrochaeris_in_Petr%C3%B3polis%2C_Rio_de_Janeiro%2C_Brazil_09.jpg/960px-Hydrochoerus_hydrochaeris_in_Petr%C3%B3polis%2C_Rio_de_Janeiro%2C_Brazil_09.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/23.jpg"
+    },
+    {
+      "id": "animals-5",
+      "source": "https://commons.wikimedia.org/wiki/File:White-nosed_coati_in_Costa_RIca.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/White-nosed_coati_in_Costa_RIca.jpg/960px-White-nosed_coati_in_Costa_RIca.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/39.jpg"
+    },
+    {
+      "id": "architecture-1",
+      "source": "https://commons.wikimedia.org/wiki/File:Building_in_Paulista_Avenue_2.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Building_in_Paulista_Avenue_2.jpg/960px-Building_in_Paulista_Avenue_2.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/50.jpg"
+    },
+    {
+      "id": "architecture-3",
+      "source": "https://commons.wikimedia.org/wiki/File:Hipparion_gracile_MNHN1.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Hipparion_gracile_MNHN1.jpg/960px-Hipparion_gracile_MNHN1.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/83.jpg"
+    },
+    {
+      "id": "architecture-5",
+      "source": "https://commons.wikimedia.org/wiki/File:Zappeion_main_building_facade_Athens,_Greece.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Zappeion_main_building_facade_Athens%2C_Greece.jpg/960px-Zappeion_main_building_facade_Athens%2C_Greece.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/90.jpg"
+    },
+    {
+      "id": "city-1",
+      "source": "https://commons.wikimedia.org/wiki/File:Hong_Kong_skyscrapers_in_a_night_of_typhoon.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Hong_Kong_skyscrapers_in_a_night_of_typhoon.jpg/960px-Hong_Kong_skyscrapers_in_a_night_of_typhoon.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/95.jpg"
+    },
+    {
+      "id": "city-3",
+      "source": "https://commons.wikimedia.org/wiki/File:Rio_skyline_and_Cristo_Redentor_from_Sugarloaf_Mountain,_Brazil.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Rio_skyline_and_Cristo_Redentor_from_Sugarloaf_Mountain%2C_Brazil.jpg/960px-Rio_skyline_and_Cristo_Redentor_from_Sugarloaf_Mountain%2C_Brazil.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/104.jpg"
+    },
+    {
+      "id": "city-5",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_the_Metra_Electric_District_rail_yard_and_downtown_Chicago_from_the_18th_Street_station_pedestrian_bridge,_Chicago,_2025.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/View_of_the_Metra_Electric_District_rail_yard_and_downtown_Chicago_from_the_18th_Street_station_pedestrian_bridge%2C_Chicago%2C_2025.jpg/960px-View_of_the_Metra_Electric_District_rail_yard_and_downtown_Chicago_from_the_18th_Street_station_pedestrian_bridge%2C_Chicago%2C_2025.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/114.jpg"
+    },
+    {
+      "id": "food-1",
+      "source": "https://commons.wikimedia.org/wiki/File:Capsicum_..jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Aj%C3%AD_dulce_peppers_at_a_market_in_Maracaibo.jpg/960px-Aj%C3%AD_dulce_peppers_at_a_market_in_Maracaibo.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/123.jpg"
+    },
+    {
+      "id": "food-3",
+      "source": "https://commons.wikimedia.org/wiki/File:Opuntia_ficus_indica_Spain.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Opuntia_ficus_indica_Spain.jpg/960px-Opuntia_ficus_indica_Spain.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/138.jpg"
+    },
+    {
+      "id": "food-5",
+      "source": "https://commons.wikimedia.org/wiki/File:%E9%95%B7%E9%87%8E%E9%9B%BB%E9%89%843500%E7%B3%BBN6%E7%B7%A8%E6%88%90(2020-10-25_0728).jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%E9%95%B7%E9%87%8E%E9%9B%BB%E9%89%843500%E7%B3%BBN6%E7%B7%A8%E6%88%90%282020-10-25_0728%29.jpg/960px-%E9%95%B7%E9%87%8E%E9%9B%BB%E9%89%843500%E7%B3%BBN6%E7%B7%A8%E6%88%90%282020-10-25_0728%29.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/115.jpg"
+    },
+    {
+      "id": "landscape-1",
+      "source": "https://commons.wikimedia.org/wiki/File:El_Torcal_rocks_4.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/El_Torcal_rocks_4.jpg/960px-El_Torcal_rocks_4.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/165.jpg"
+    },
+    {
+      "id": "landscape-3",
+      "source": "https://commons.wikimedia.org/wiki/File:Panoramic_of_Juan_Griego_45.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Panoramic_of_Juan_Griego_45.jpg/960px-Panoramic_of_Juan_Griego_45.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/188.jpg"
+    },
+    {
+      "id": "landscape-5",
+      "source": "https://commons.wikimedia.org/wiki/File:Yurt_in_Orkhon_Valley.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Yurt_in_Orkhon_Valley.jpg/960px-Yurt_in_Orkhon_Valley.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/211.jpg"
+    },
+    {
+      "id": "nature-1",
+      "source": "https://commons.wikimedia.org/wiki/File:Brauner_Feuerfalter_(September_2025)_1.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Brauner_Feuerfalter_%28September_2025%29_1.jpg/960px-Brauner_Feuerfalter_%28September_2025%29_1.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/222.jpg"
+    },
+    {
+      "id": "nature-3",
+      "source": "https://commons.wikimedia.org/wiki/File:Hauhechel-Bl%C3%A4uling_(September_2025).jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Hauhechel-Bl%C3%A4uling_%28September_2025%29.jpg/960px-Hauhechel-Bl%C3%A4uling_%28September_2025%29.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/241.jpg"
+    },
+    {
+      "id": "nature-5",
+      "source": "https://commons.wikimedia.org/wiki/File:Yellow_hawkweed_flowers_in_G%C3%A5seberg.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Yellow_hawkweed_flowers_in_G%C3%A5seberg.jpg/960px-Yellow_hawkweed_flowers_in_G%C3%A5seberg.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/262.jpg"
+    },
+    {
+      "id": "tech-1",
+      "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_clouds_over_Southern_Washington.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Aerial_view_of_clouds_over_Southern_Washington.jpg/960px-Aerial_view_of_clouds_over_Southern_Washington.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/265.jpg"
+    },
+    {
+      "id": "tech-3",
+      "source": "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Holy_Trinity,_Quebec_city,_Canada_020.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Cathedral_of_the_Holy_Trinity%2C_Quebec_city%2C_Canada_020.jpg/960px-Cathedral_of_the_Holy_Trinity%2C_Quebec_city%2C_Canada_020.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/269.jpg"
+    },
+    {
+      "id": "tech-5",
+      "source": "https://commons.wikimedia.org/wiki/File:Lanterne_Monte-Cristo_Port-Marly.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Lanterne_Monte-Cristo_Port-Marly.jpg/960px-Lanterne_Monte-Cristo_Port-Marly.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/273.jpg"
+    },
+    {
+      "id": "texture-1",
+      "source": "https://commons.wikimedia.org/wiki/File:Ceiling_niche_Vatican_9.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Ceiling_niche_Vatican_9.jpg/960px-Ceiling_niche_Vatican_9.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/276.jpg"
+    },
+    {
+      "id": "texture-3",
+      "source": "https://commons.wikimedia.org/wiki/File:Relief_CoA_Pius_V_ceiling_Santa_Maria_in_Aracoeli,_Rome,_Italy.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Relief_CoA_Pius_V_ceiling_Santa_Maria_in_Aracoeli%2C_Rome%2C_Italy.jpg/960px-Relief_CoA_Pius_V_ceiling_Santa_Maria_in_Aracoeli%2C_Rome%2C_Italy.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/280.jpg"
+    },
+    {
+      "id": "texture-5",
+      "source": "https://commons.wikimedia.org/wiki/File:Worcester_Guildhall_Assembly_Room.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Worcester_Guildhall_Assembly_Room.jpg/960px-Worcester_Guildhall_Assembly_Room.jpg",
+      "thumbnail": "https://ximg.es/credits/thumb/285.jpg"
+    }
+  ]
+}

@@ -106,7 +106,11 @@ test('scores varied photographic backgrounds through the real batch and ZIP', as
     }, [...truth, output])
     results.push({ name: stem, exported: true, ...scores })
   }
-  const report = { elapsed, detectorSha, results, unexpectedNetwork: uploads }
+  const sources = await readFile(join(root, 'backgrounds.json'), 'utf8').then(JSON.parse, error => {
+    if (error.code !== 'ENOENT') throw error
+  })
+  if (sources) expect(new Set(Object.values(sources)).size).toBe(24)
+  const report = { elapsed, detectorSha, sources, results, unexpectedNetwork: uploads }
   await mkdir(testInfo.outputDir, { recursive: true })
   const reportPath = testInfo.outputPath('photographic-quality.json')
   await writeFile(reportPath, JSON.stringify(report, null, 2))

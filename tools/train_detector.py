@@ -10,7 +10,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 from torchvision.models import mobilenet_v3_large, MobileNet_V3_Large_Weights
-from photo_pairs import KINDS as PHOTO_KINDS, TRAIN_PHOTOS, VALIDATION_PHOTOS, load_photos, photo_pair
+from photo_pairs import KINDS as PHOTO_KINDS, TRAIN_PHOTOS, VALIDATION_PHOTOS, load_holdout, load_photos, photo_pair
 
 SIZE = 160
 KINDS = ("text", "transparent", "diagonal", "repeat", "logo", "multiple", "clean")
@@ -157,6 +157,7 @@ def main():
     parser.add_argument("--epochs", type=int, default=8)
     parser.add_argument("--fixtures", type=Path)
     parser.add_argument("--photo-cache", type=Path, help="Use licensed photographic backgrounds cached in this directory")
+    parser.add_argument("--cc0-backgrounds", action="store_true", help="Use disjoint CC0 training and validation photographs")
     parser.add_argument("--threads", type=int, default=5)
     parser.add_argument("--from-onnx", type=Path, help="Warm start from an export of this detector")
     parser.add_argument("--hard-negatives", type=int, default=0, help="Add this many high-scoring clean training crops")
@@ -167,6 +168,8 @@ def main():
         parser.error("--hard-negatives must be nonnegative and --clean-weight must be at least one")
     if args.hard_negatives and not (args.from_onnx and args.photo_cache):
         parser.error("--hard-negatives requires --from-onnx and --photo-cache")
+    if args.cc0_backgrounds and not args.photo_cache:
+        parser.error("--cc0-backgrounds requires --photo-cache")
     if args.from_onnx and args.from_onnx.resolve() == args.out.resolve():
         parser.error("--out must differ from the warm-start model")
     torch.manual_seed(47)
@@ -184,16 +187,26 @@ def main():
     if args.photo_cache:
         training_photos = load_photos(args.photo_cache, TRAIN_PHOTOS)
         validation_photos = load_photos(args.photo_cache, VALIDATION_PHOTOS)
-        data = [
-            tensor(pair(i, 4118)) if (i // len(PHOTO_KINDS)) % 4 == 0 else tensor(photo_pair(
-                training_photos[(i // len(PHOTO_KINDS)) % len(training_photos)], i, 952113,
-                PHOTO_KINDS[i % len(PHOTO_KINDS)], SIZE, FONT_FILES,
-            )) for i in range(args.samples)
-        ]
+        if args.cc0_backgrounds:
+            training_photos.extend(load_holdout(args.photo_cache, "train"))
+            validation_photos.extend(load_holdout(args.photo_cache, "validation"))
+        data = []
+        photo_index = 0
+        for i in range(args.samples):
+            block, kind_index = divmod(i, len(PHOTO_KINDS))
+            if block % 4 == 0:
+                data.append(tensor(pair(i, 4118)))
+                continue
+            index = photo_index if args.cc0_backgrounds else block
+            photo = training_photos[index % len(training_photos)]
+            data.append(tensor(photo_pair(photo, i, 952113, PHOTO_KINDS[kind_index], SIZE, FONT_FILES)))
+            if kind_index == len(PHOTO_KINDS) - 1:
+                photo_index += 1
         if args.hard_negatives:
             data.extend(select_hard_negatives(model, training_photos, args.hard_negatives, device))
+        trials = 1 if args.cc0_backgrounds else 7
         heldout += [(f"photo-{kind}", photo_pair(photo, i, 1982, kind, SIZE, FONT_FILES))
-                    for j, photo in enumerate(validation_photos) for i in range(7 * j, 7 * (j + 1))
+                    for j, photo in enumerate(validation_photos) for i in range(trials * j, trials * (j + 1))
                     for kind in PHOTO_KINDS]
     else:
         data = [tensor(pair(i, 4118)) for i in range(args.samples)]

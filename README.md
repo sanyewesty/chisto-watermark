@@ -36,3 +36,5 @@ python tools/train_detector.py --epochs 8 --samples 768 --photo-cache /path/to/p
 Для проверки всей цепочки на фотографиях создайте пакет командой `python tools/export_photo_pairs.py --photo-cache /path/to/photo-cache --out /path/to/photo-fixtures`. Добавьте `--clean-only` и укажите отдельный выходной каталог для замера ложного экспорта чистых фото. Укажите нужный каталог в переменной `CHISTO_PHOTO_FIXTURES` и запустите `pnpm exec playwright test photos.spec.ts --project=desktop-chromium`. Тест сохраняет показатели до и после в прикреплённом JSON.
 
 Для отдельного кандидата используйте `python tools/train_detector.py --photo-cache /path/to/photo-cache --from-onnx public/models/watermark-mnv3-v1.onnx --out /path/to/candidate.onnx --samples 768 --epochs 4 --hard-negatives 160 --clean-weight 2.5 --threads 8`. Переменная `CHISTO_DETECTOR_ONNX` подключает его только в тестовом браузере. Веса сборки остаются прежними.
+
+Флаг `--cc0-backgrounds` расширяет обучающий набор фотографиями CC0. Для проверки на отдельных фото добавьте `--holdout validation` или `--holdout test` к команде генерации. Источники и лицензии указаны в `tools/photo-holdout.json`.
