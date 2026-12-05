@@ -105,6 +105,51 @@ def tensor(sample):
     return torch.from_numpy(rgb), torch.from_numpy(np.asarray(mask).astype("float32")[None] / 255)
 
 
+def load_exported_weights(model, path):
+    import onnx
+    from onnx.numpy_helper import to_array
+
+    graph = onnx.load(path).graph
+    values = {initializer.name: to_array(initializer) for initializer in graph.initializer}
+    layers = [(name, layer) for name, layer in model.named_modules() if isinstance(layer, nn.Conv2d)]
+    convolutions = [node for node in graph.node if node.op_type == "Conv"]
+    if len(convolutions) != len(layers):
+        raise ValueError("Warm start requires an ONNX export from this detector architecture")
+    with torch.no_grad():
+        for node, (name, layer) in zip(convolutions, layers, strict=True):
+            weight, bias = (torch.from_numpy(values[key].copy()) for key in node.input[1:])
+            if not name.endswith(node.name.split("/")[-2]) or weight.shape != layer.weight.shape:
+                raise ValueError(f"Unexpected ONNX layer for {name}: {node.name}")
+            layer.weight.copy_(weight)
+            if layer.bias is not None:
+                layer.bias.copy_(bias)
+                continue
+            parent, index = name.rsplit(".", 1)
+            norm = model.get_submodule(parent)[int(index) + 1]
+            if not isinstance(norm, nn.BatchNorm2d):
+                raise ValueError(f"Missing batch normalization for {name}")
+            # The export folds normalization into Conv. Reconstruct the same affine transform.
+            norm.running_mean.zero_()
+            norm.running_var.fill_(1)
+            norm.weight.fill_((1 + norm.eps) ** .5)
+            norm.bias.copy_(bias)
+
+
+def select_hard_negatives(model, photos, count, device):
+    candidates = [tensor(photo_pair(photos[i % len(photos)], i, 773910, "clean", SIZE, FONT_FILES))
+                  for i in range(count * 3)]
+    scores = []
+    model.eval()
+    with torch.inference_mode():
+        for start in range(0, len(candidates), 8):
+            batch = torch.stack([x for x, _ in candidates[start:start + 8]]).to(device)
+            probability = model(batch).flatten(1)
+            confidence = probability.topk(SIZE * SIZE // 100, dim=1).values.mean(1)
+            scores.extend(confidence.cpu().tolist())
+    order = sorted(range(len(candidates)), key=scores.__getitem__, reverse=True)
+    return [candidates[i] for i in order[:count]]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("public/models/watermark-mnv3-v1.onnx"))
@@ -113,14 +158,28 @@ def main():
     parser.add_argument("--fixtures", type=Path)
     parser.add_argument("--photo-cache", type=Path, help="Use licensed photographic backgrounds cached in this directory")
     parser.add_argument("--threads", type=int, default=5)
+    parser.add_argument("--from-onnx", type=Path, help="Warm start from an export of this detector")
+    parser.add_argument("--hard-negatives", type=int, default=0, help="Add this many high-scoring clean training crops")
+    parser.add_argument("--clean-weight", type=float, default=1, help="Relative loss weight on fully unmarked images")
+    parser.add_argument("--lr", type=float, help="Override the learning rate")
     args = parser.parse_args()
+    if args.hard_negatives < 0 or args.clean_weight < 1:
+        parser.error("--hard-negatives must be nonnegative and --clean-weight must be at least one")
+    if args.hard_negatives and not (args.from_onnx and args.photo_cache):
+        parser.error("--hard-negatives requires --from-onnx and --photo-cache")
+    if args.from_onnx and args.from_onnx.resolve() == args.out.resolve():
+        parser.error("--out must differ from the warm-start model")
     torch.manual_seed(47)
     torch.set_num_threads(args.threads)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = Detector(pretrained=True).to(device)
-    for part in model.encoder[:7]:
-        part.requires_grad_(False)
-    optim = torch.optim.AdamW(filter(lambda p: p.requires_grad, model.parameters()), lr=.001)
+    model = Detector(pretrained=args.from_onnx is None)
+    if args.from_onnx:
+        load_exported_weights(model, args.from_onnx)
+    model.to(device)
+    frozen_encoder = model.encoder if args.from_onnx else model.encoder[:7]
+    frozen_encoder.requires_grad_(False)
+    lr = args.lr if args.lr is not None else (.00008 if args.from_onnx else .001)
+    optim = torch.optim.AdamW(filter(lambda p: p.requires_grad, model.parameters()), lr=lr)
     heldout = [(kind, pair(i, 998612, kind)) for kind in KINDS for i in range(1000, 1012)]
     if args.photo_cache:
         training_photos = load_photos(args.photo_cache, TRAIN_PHOTOS)
@@ -131,6 +190,8 @@ def main():
                 PHOTO_KINDS[i % len(PHOTO_KINDS)], SIZE, FONT_FILES,
             )) for i in range(args.samples)
         ]
+        if args.hard_negatives:
+            data.extend(select_hard_negatives(model, training_photos, args.hard_negatives, device))
         heldout += [(f"photo-{kind}", photo_pair(photo, i, 1982, kind, SIZE, FONT_FILES))
                     for j, photo in enumerate(validation_photos) for i in range(7 * j, 7 * (j + 1))
                     for kind in PHOTO_KINDS]
@@ -145,13 +206,20 @@ def main():
     best = -1
     for epoch in range(args.epochs):
         model.train()
-        model.encoder[:7].eval()
-        order = torch.randperm(args.samples).tolist()
+        frozen_encoder.eval()
+        if args.from_onnx:
+            for norm in model.modules():
+                if isinstance(norm, nn.BatchNorm2d):
+                    norm.eval()
+        order = torch.randperm(len(data)).tolist()
         for start in range(0, len(order), 8):
             rows = [data[i] for i in order[start:start+8]]
             x, y = (torch.stack(items).to(device) for items in zip(*rows))
             p = model(x)
             weight = 1 + 4 * y
+            if args.clean_weight != 1:
+                is_clean = ~y.flatten(1).any(1)
+                weight[is_clean] *= args.clean_weight
             dice_loss = 1 - (2 * (p * y).sum() + 1) / (p.sum() + y.sum() + 1)
             loss = F.binary_cross_entropy(p, y, weight=weight) + dice_loss
             optim.zero_grad(set_to_none=True)
