@@ -4,7 +4,7 @@ import { createRuntime, type Backend } from './runtime'
 import { combineRegions, restoreRegion } from './inpaint'
 import { manualRegions, maskPreview, type EditableMask } from './editor-mask'
 
-export type WorkerRequest = Frame & { base: string; threshold: number; forceWasm: boolean; edited?: EditableMask }
+export type WorkerRequest = Frame & { base: string; forceWasm: boolean; edited?: EditableMask }
 export type WorkerReply =
   | { kind: 'progress'; progress: number }
   | { kind: 'download'; received: number; total: number }
@@ -48,7 +48,7 @@ self.onmessage = async ({ data }: MessageEvent<WorkerRequest>) => {
     }
 
     const { scores, width, height } = await runtime.run(data.base, 'watermark-mnv3-v1.onnx', model => inferMask(model, data))
-    const prepared = prepareRegions(data, scores, width, height, data.threshold)
+    const prepared = prepareRegions(data, scores, width, height)
     const { count, uncertain, restricted } = prepared
     const regions = combineRegions(prepared.regions)
     if (regions.length === 0) {

@@ -29,6 +29,7 @@ test('local detector, LaMa, full-size PNG, batch ZIP and persistent model cache'
   page.on('console', message => { if (message.type() === 'error') console.warn(message.text()) })
   const cpu = testInfo.project.name !== 'desktop-chromium' || process.env.CHISTO_FORCE_WASM_BATCH === '1'
   await page.goto(cpu ? '/watermark/?wasm' : '/watermark/')
+  await expect(page.getByRole('slider')).toHaveCount(0)
 
   const files = await Promise.all(fixtures.map(async kind => ({
     name: `${kind}.png`, mimeType: 'image/png', buffer: await readFile(paths(kind, 'marked')),

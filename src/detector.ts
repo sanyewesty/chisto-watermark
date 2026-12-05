@@ -69,21 +69,20 @@ function joinNearby(boxes: Box[], gap: number) {
   return joined
 }
 
-export function prepareRegions(frame: Frame, scores: Float32Array, width: number, height: number, threshold: number) {
+export function prepareRegions(frame: Frame, scores: Float32Array, width: number, height: number) {
   // The note and adjacent handle provide stronger evidence than the generic detector.
   // Keep the edit local when that detector also proposes unverified parts of the scene.
   const confirmed = confirmTikTok(frame)
   if (confirmed.length) return { regions: confirmed, count: confirmed.length, uncertain: false, restricted: true }
 
-  const boxes = components(scores, width, height, threshold)
+  const boxes = components(scores, width, height, .65)
   const coverage = boxes.reduce((sum, box) => sum + box.pixels.length, 0) / scores.length
   const blocked = () => ({ regions: [], count: 0, uncertain: true, restricted: true })
   if (coverage > .14 || boxes.length > 1500 ||
       boxes.some(box => box.pixels.length > scores.length * .05)) return blocked()
-  // Use the confidence slider for the extent, while requiring a stronger seed in each group.
-  const seed = Math.min(.98, Math.max(.90, threshold + .09))
+  // Keep the weaker contour only around groups with a strong seed.
   const groups = joinNearby(boxes, Math.max(3, Math.round(Math.min(width, height) * .022)))
-    .filter(group => group.peak >= seed)
+    .filter(group => group.peak >= .90)
   if (groups.length > 14) return blocked()
   const scaleX = frame.width / width, scaleY = frame.height / height
   const pad = 3

@@ -71,7 +71,6 @@ function App() {
   const [items, setItems] = useState<Item[]>([])
   const [isRunning, setIsRunning] = useState(false)
   const [isZipping, setIsZipping] = useState(false)
-  const [threshold, setThreshold] = useState(.65)
   const [loading, setLoading] = useState<{ received: number; total: number }>()
   const [selectedId, setSelectedId] = useState<string>()
   const [editorId, setEditorId] = useState<string>()
@@ -142,7 +141,7 @@ function App() {
     lock.current = 'processing'
     setMessage('')
     setIsRunning(true)
-    const cleaner = createCleaner(threshold, (received, total) => setLoading(received < total ? { received, total } : undefined))
+    const cleaner = createCleaner((received, total) => setLoading(received < total ? { received, total } : undefined))
     const mobile = window.matchMedia('(pointer: coarse), (max-width: 800px)').matches
     const maxPixels = mobile ? 16_000_000 : 32_000_000
     try {
@@ -281,11 +280,6 @@ function App() {
             {isRunning ? 'Идёт обработка' : 'Найти и удалить'}
           </button>
         </div>
-        <label className="quality-option">
-          <span>Порог уверенности {Math.round(threshold * 100)}%</span>
-          <input type="range" min=".25" max=".85" step=".05" value={threshold} disabled={busy}
-            onChange={event => setThreshold(event.currentTarget.valueAsNumber)} />
-        </label>
         {loading && <div role="status">Загрузка модели <progress max={loading.total} value={loading.received} aria-label="Загрузка модели" /> {Math.floor(loading.received / loading.total * 100)}%</div>}
         {message && <p className="feedback" role="alert">{message}</p>}
         {items.length > 0 && <>

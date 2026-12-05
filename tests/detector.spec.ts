@@ -8,7 +8,7 @@ test('rejects a dense false-positive mask before restoration', () => {
   // A single solid region covers six percent of the photograph.
   for (let y = 30; y < 70; y++) scores.fill(.91, y * width + 40, y * width + 79)
 
-  expect(prepareRegions({ rgba, width, height }, scores, width, height, .55)).toEqual({
+  expect(prepareRegions({ rgba, width, height }, scores, width, height)).toEqual({
     regions: [], count: 0, uncertain: true, restricted: true,
   })
 })
@@ -21,7 +21,7 @@ test('rejects a broad mask made of separate false positives', () => {
     for (let row = y; row < y + 32; row++) scores.fill(.91, row * width + x, row * width + x + 32)
   }
 
-  expect(prepareRegions({ rgba, width, height }, scores, width, height, .55)).toEqual({
+  expect(prepareRegions({ rgba, width, height }, scores, width, height)).toEqual({
     regions: [], count: 0, uncertain: true, restricted: true,
   })
 })
@@ -36,7 +36,7 @@ test('keeps low-confidence strokes near a strong seed and ignores isolated respo
     scores.fill(.88, y * width + 110, y * width + 118)
   }
 
-  const { count, regions } = prepareRegions({ rgba, width, height }, scores, width, height, .65)
+  const { count, regions } = prepareRegions({ rgba, width, height }, scores, width, height)
   expect(count).toBe(1)
   const [region] = regions
   expect(region.blend[(32 - region.y) * region.width + 23 - region.x]).toBe(255)

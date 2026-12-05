@@ -26,6 +26,7 @@ test('active worker progress can extend a job beyond four minutes and Unicode ZI
   })
   await page.clock.install()
   await page.goto('/watermark/')
+  await expect(page.getByRole('slider')).toHaveCount(0)
   const buffer = await readFile(new URL('./fixtures/logo-50-marked.png', import.meta.url))
   const image = { name: 'Файл.png', mimeType: 'image/png', buffer }
   await page.getByLabel('Изображения для обработки', { exact: true }).setInputFiles([image, image])

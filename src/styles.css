@@ -39,8 +39,6 @@ footer { justify-content: space-between; gap: 15px; color: #696f75; font-size: 1
   .preview-actions { padding-inline: 12px; }
   .result-note { margin-inline: 12px; }
 }
-.quality-option { display: flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 6px; color: #ebebe8; font-size: 13px; }
-.quality-option input { width: min(145px, 42vw); margin: 0; accent-color: #d7f26e; }
 @media (pointer: coarse) { .folder-button { display: none; } }
 .mask-editor { display: grid; gap: 12px; padding: 18px 20px; }
 .mask-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

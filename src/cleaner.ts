@@ -6,7 +6,7 @@ export type { EditableMask } from './editor-mask'
 type Result = { output?: Blob; mask?: EditableMask; regions: number; uncertain: boolean; restricted: boolean; backend: 'webgpu' | 'wasm' }
 type Done = Extract<WorkerReply, { kind: 'done' }>
 
-export function createCleaner(threshold: number, download: (received: number, total: number) => void) {
+export function createCleaner(download: (received: number, total: number) => void) {
   let worker: Worker | undefined
   const base = new URL(`${import.meta.env.BASE_URL}models/`, document.baseURI).href
   const forceWasm = new URLSearchParams(location.search).has('wasm')
@@ -84,7 +84,7 @@ export function createCleaner(threshold: number, download: (received: number, to
       // The worker owns the pixels while inference runs.
       canvas.width = canvas.height = 1
       const { rgba: restored, mask, regions, uncertain, restricted, backend } = await analyze(
-        { rgba, width, height, base, threshold, forceWasm, edited }, progress,
+        { rgba, width, height, base, forceWasm, edited }, progress,
       )
       const result = { mask, regions, uncertain, restricted, backend }
       if (!restored || result.uncertain) return result
