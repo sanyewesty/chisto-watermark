@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import JSZip from 'jszip'
 import { Brush, Download, FileImage, ImagePlus, LoaderCircle, RefreshCw, ShieldCheck, Sparkles, Trash2, UploadCloud, Undo2, X } from 'lucide-react'
 import { createCleaner, type EditableMask } from './cleaner'
 import { MaskEditor } from './mask-editor'
@@ -203,7 +202,8 @@ function App() {
     setIsZipping(true)
     setMessage('')
     try {
-      const zip = new JSZip()
+      const { BlobReader, BlobWriter, ZipWriter } = await import('@zip.js/zip.js/lib/zip-core-custom.js')
+      const zip = new ZipWriter(new BlobWriter('application/zip'), { level: 0, useWebWorkers: false })
       const used = new Set<string>()
       for (const item of items) {
         if (item.status !== 'ready' || !item.output) continue
@@ -212,9 +212,9 @@ function App() {
           name = cleanedName(item.file.name, ` (${count})`)
         }
         used.add(name.toLowerCase())
-        zip.file(name, item.output)
+        await zip.add(name, new BlobReader(item.output))
       }
-      download(await zip.generateAsync({ type: 'blob', compression: 'STORE', streamFiles: true }), 'images_cleaned.zip')
+      download(await zip.close(), 'images_cleaned.zip')
     } catch {
       setMessage('Не удалось собрать ZIP. Результаты можно скачать по одному.')
     } finally {

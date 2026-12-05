@@ -19,10 +19,17 @@ export function createCleaner(threshold: number, download: (received: number, to
   function analyze(input: WorkerRequest, progress: (value: number) => void) {
     const current = worker ??= new Worker(new URL('./cleaner.worker.ts', import.meta.url), { type: 'module' })
     return new Promise<Done>((resolve, reject) => {
-      const stop = window.setTimeout(() => {
+      let stop: number
+      function timedOut() {
+        finish()
         dispose()
         reject(new Error('Браузер не завершил восстановление вовремя'))
-      }, 240_000)
+      }
+      function keepAlive() {
+        window.clearTimeout(stop)
+        stop = window.setTimeout(timedOut, 240_000)
+      }
+      keepAlive()
       function finish() {
         window.clearTimeout(stop)
         current.onmessage = null
@@ -31,10 +38,12 @@ export function createCleaner(threshold: number, download: (received: number, to
       }
       current.onmessage = ({ data }: MessageEvent<WorkerReply>) => {
         if (data.kind === 'download') {
+          keepAlive()
           download(data.received, data.total)
           return
         }
         if (data.kind === 'progress') {
+          keepAlive()
           progress(data.progress)
           return
         }
