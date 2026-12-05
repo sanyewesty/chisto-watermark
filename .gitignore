@@ -1,0 +1,7 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+*.tsbuildinfo
+__pycache__/
+public/models/lama_512_int8.onnx

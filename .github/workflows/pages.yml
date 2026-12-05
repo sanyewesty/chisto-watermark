@@ -2,14 +2,14 @@ name: Publish Chisto to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'chisto/**']
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -20,21 +20,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Assemble static site and verify model weights
-        shell: bash
-        run: |
-          set -euo pipefail
-          unzip -q site.zip -d dist
-          mkdir -p dist/models
-          mv dist/MI-GAN-LICENSE.txt dist/models/
-          curl --fail --silent --show-error --location --retry 3 --max-time 120 \
-            'https://huggingface.co/andraniksargsyan/migan/resolve/406830d0fa60666da0071c342ad2fbc8f30c5c64/migan_pipeline_v2.onnx' \
-            --output dist/models/migan_pipeline_v2.onnx
-          echo '6f1f3530a1a2324b19752018ce756088b07973cda8d7d890034ace5c8a48c40b  dist/models/migan_pipeline_v2.onnx' | sha256sum --check
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm models:download
+      - run: pnpm build
+      - uses: actions/upload-artifact@v4
+        if: github.ref != 'refs/heads/main'
+        with:
+          name: chisto-preview-dist
+          path: dist
       - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main'
         with:
           path: dist
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: package
     runs-on: ubuntu-latest
     timeout-minutes: 8

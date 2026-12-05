@@ -1,0 +1,10 @@
+{
+  "watermark-mnv3-v1.onnx": {
+    "size": 12078576,
+    "sha256": "116b16415dfab1013bfa6d96be87a396e4a7993f2fa51d9efb5caa0ff924199f"
+  },
+  "lama_512_int8.onnx": {
+    "size": 62074990,
+    "sha256": "cab19978adc306622fe37ef60d4a52103b99c98141d499c2a2366a7ed1255dbe"
+  }
+}
