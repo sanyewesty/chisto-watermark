@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test'
-import { createHash } from 'node:crypto'
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import JSZip from 'jszip'
+import { useCandidateDetector } from './detector-candidate'
 
 const fixtures = process.env.CHISTO_PHOTO_FIXTURES
 
@@ -25,22 +25,7 @@ test('scores varied photographic backgrounds through the real batch and ZIP', as
     if (url.origin !== new URL(baseURL!).origin || request.method() !== 'GET' || request.postData()) uploads.push(request.url())
   })
 
-  const candidate = process.env.CHISTO_DETECTOR_ONNX
-  let detectorSha: string | undefined
-  if (candidate) {
-    const weights = await readFile(candidate)
-    detectorSha = createHash('sha256').update(weights).digest('hex')
-    const detectorName = 'watermark-mnv3-v1.onnx'
-    await context.route(/\/models\/watermark-mnv3-v1\.onnx\?v=/, route =>
-      route.fulfill({ body: weights, contentType: 'application/octet-stream' }),
-    )
-    await context.route('**/models/manifest.json', async route => {
-      const original = await route.fetch()
-      const manifest = await original.json()
-      manifest[detectorName] = { size: weights.length, sha256: detectorSha }
-      await route.fulfill({ json: manifest })
-    })
-  }
+  const detectorSha = await useCandidateDetector(context)
 
   const cpu = testInfo.project.name !== 'desktop-chromium' || process.env.CHISTO_FORCE_WASM_BATCH === '1'
   await page.goto(cpu ? '/watermark/?wasm' : '/watermark/')

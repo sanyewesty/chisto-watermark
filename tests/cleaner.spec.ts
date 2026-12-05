@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import JSZip from 'jszip'
+import { useCandidateDetector } from './detector-candidate'
 
 const fixtures = ['text-2', 'transparent-14', 'diagonal-26', 'repeat-38', 'logo-50', 'multiple-62', 'clean-74']
 const paths = (kind: string, version: string) => new URL(`./fixtures/${kind}-${version}.png`, import.meta.url)
@@ -27,6 +28,7 @@ test('local detector, LaMa, full-size PNG, batch ZIP and persistent model cache'
     }).catch(() => undefined))
   })
   page.on('console', message => { if (message.type() === 'error') console.warn(message.text()) })
+  await useCandidateDetector(context)
   const cpu = testInfo.project.name !== 'desktop-chromium' || process.env.CHISTO_FORCE_WASM_BATCH === '1'
   await page.goto(cpu ? '/watermark/?wasm' : '/watermark/')
   await expect(page.getByRole('slider')).toHaveCount(0)
