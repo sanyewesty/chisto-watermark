@@ -28,7 +28,7 @@ pnpm test
 Для воспроизведения обучения используйте Python 3.12 и совместимую пару torch 2.8 / torchvision 0.23, Pillow, NumPy и ONNX. Загрузка ImageNet-весов энкодера происходит на этапе обучения. Генератор автоматически создаёт исходник, изображение со знаком и пиксельную маску.
 
 ```sh
-python tools/train_detector.py --epochs 8 --samples 1024 --photo-cache /path/to/photo-cache --out /path/to/detector.onnx
+python tools/train_detector.py --epochs 8 --samples 768 --photo-cache /path/to/photo-cache --out /path/to/detector.onnx
 ```
 
 Инструменты обучения и тестовые изображения остаются в исходниках. Для воспроизведения сравнения с прежней моделью используйте `python tools/benchmark_inpainting.py --migan /path/to/migan_pipeline_v2.onnx --lama public/models/lama_512_int8.onnx`.
